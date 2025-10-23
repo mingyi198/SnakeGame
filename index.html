@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>贪吃蛇游戏</h1>
+            <div class="score-board">
+                <div class="score">
+                    <span>当前分数: </span>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="high-score">
+                    <span>最高分: </span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <div class="game-modes">
+                <h3>游戏模式</h3>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="gameMode" value="normal" checked>
+                        <span class="mode-label">经典模式</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="gameMode" value="wall-through">
+                        <span class="mode-label">穿墙模式</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="speed-control">
+                <h3>游戏速度</h3>
+                <div class="speed-selector">
+                    <label class="speed-option">
+                        <input type="radio" name="gameSpeed" value="slow" checked>
+                        <span class="speed-label">慢速</span>
+                    </label>
+                    <label class="speed-option">
+                        <input type="radio" name="gameSpeed" value="normal">
+                        <span class="speed-label">正常</span>
+                    </label>
+                    <label class="speed-option">
+                        <input type="radio" name="gameSpeed" value="fast">
+                        <span class="speed-label">快速</span>
+                    </label>
+                    <label class="speed-option">
+                        <input type="radio" name="gameSpeed" value="extreme">
+                        <span class="speed-label">极速</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="startBtn" class="btn">开始游戏</button>
+                <button id="pauseBtn" class="btn" disabled>暂停</button>
+                <button id="restartBtn" class="btn">重新开始</button>
+            </div>
+
+            <div class="game-info">
+                <h3>游戏说明</h3>
+                <p>使用方向键控制蛇的移动</p>
+                <p>↑ ↓ ← → 或 W A S D</p>
+                <p>吃到食物获得分数，每5个食物速度增加</p>
+                <p><strong>穿墙模式：</strong>蛇可以从边界另一侧出现</p>
+            </div>
+        </main>
+
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>游戏结束!</h2>
+                <p>最终得分: <span id="finalScore">0</span></p>
+                <button id="playAgainBtn" class="btn">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
